@@ -1,0 +1,11 @@
+workload,p50_ms,p95_ms,p99_ms,min_ms,max_ms,result,status
+Point Lookup,314.232,354.084,388.589,274.589,482.469,1,success
+1-Hop Traversal,319.876,348.076,358.981,282.187,407.418,4,success
+2-Hop Traversal,812.457,1170.383,1493.860,553.428,1623.867,1373,success
+3-Hop Traversal,,,,,,timeout
+Count Neighbors,362.045,478.906,480.060,305.181,574.808,4,success
+Filtered Neighbor,315.542,364.016,387.329,265.238,487.347,4,success
+Reverse 1-Hop,320.106,347.987,354.004,297.884,449.102,2,success
+Reverse 2-Hop,335.673,659.329,665.305,286.115,680.864,337,success
+Relationship Existence,318.808,435.295,436.075,287.039,980.670,false,success
+Degree Aggregation,320.986,472.812,480.707,288.222,481.140,4,success
