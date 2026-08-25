@@ -1,64 +1,12 @@
-\# CognoDB Benchmark
+\# CognoDB Cloud Benchmark
 
 
 
-A reproducible benchmark suite for evaluating graph database query
-
-performance using the Neo4j-compatible CognoDB database.
+A reproducible performance benchmark for \*\*CognoDB Cloud\*\* using graph traversal, lookup, relationship, and aggregation workloads.
 
 
 
-\---
-
-
-
-\## 1. Objective
-
-
-
-The purpose of this benchmark is to measure the performance of common
-
-graph database operations against CognoDB.
-
-
-
-The benchmark evaluates:
-
-
-
-\- Point lookups
-
-\- Forward graph traversal
-
-\- Multi-hop traversal
-
-\- Reverse traversal
-
-\- Neighbor counting
-
-\- Filtered traversal
-
-\- Relationship existence checks
-
-\- Degree aggregation
-
-
-
-Performance is measured using:
-
-
-
-\- P50 latency
-
-\- P95 latency
-
-\- P99 latency
-
-\- Minimum latency
-
-\- Maximum latency
-
-\- Result count
+This project evaluates the performance of CognoDB Cloud across different graph query patterns using the \*\*Epinions social network dataset\*\*. Benchmark results are collected using Python, analyzed using latency percentiles, and visualized using Matplotlib.
 
 
 
@@ -66,51 +14,37 @@ Performance is measured using:
 
 
 
-\## 2. Environment
+\## Overview
 
 
 
-\### Database
+The benchmark evaluates CognoDB Cloud using the following graph database workloads:
 
 
 
-CognoDB
+\- Point Lookup
+
+\- 1-Hop Traversal
+
+\- 2-Hop Traversal
+
+\- 3-Hop Traversal
+
+\- Count Neighbors
+
+\- Filtered Neighbor Traversal
+
+\- Reverse 1-Hop Traversal
+
+\- Reverse 2-Hop Traversal
+
+\- Relationship Existence
+
+\- Degree Aggregation
 
 
 
-\### Driver
-
-
-
-Neo4j Python Driver
-
-
-
-\### Language
-
-
-
-Python
-
-
-
-\### Python Version
-
-
-
-Python 3.14.6
-
-
-
-\### Benchmark Configuration
-
-
-
-\- Warm-up runs: 5
-
-\- Benchmark runs: 30
-
-\- Test node ID: 12345
+The benchmark records query execution latency and result information and provides statistical analysis using P50 and P95 latency measurements.
 
 
 
@@ -118,55 +52,47 @@ Python 3.14.6
 
 
 
-\## 3. Project Structure
+\## Objectives
+
+
+
+The primary objectives of this project are to:
+
+
+
+\- Measure graph query latency on CognoDB Cloud.
+
+\- Evaluate the effect of traversal depth on query performance.
+
+\- Compare forward and reverse traversal performance.
+
+\- Analyze query result cardinality.
+
+\- Identify workloads with high latency.
+
+\- Detect workloads that exceed the database execution deadline.
+
+\- Generate reproducible benchmark reports and visualizations.
+
+
+
+\---
+
+
+
+\## Dataset
+
+
+
+The benchmark uses the \*\*Epinions social network dataset\*\*.
+
+
+
+\### Dataset File
 
 
 
 ```text
 
-CognoDB-Benchmark/
-
-│
-
-├── workloads/
-
-│   ├── point\_lookup.py
-
-│   ├── onehop.py
-
-│   ├── twohop.py
-
-│   ├── threehop.py
-
-│   ├── count\_neighbors.py
-
-│   ├── filtered\_neighbors.py
-
-│   ├── reverse\_onehop.py
-
-│   ├── reverse\_twohop.py
-
-│   ├── relationship\_exists.py
-
-│   └── degree.py
-
-│
-
-├── results.csv
-
-├── analysis.py
-
-├── charts.py
-
-│
-
-├── p50\_latency.png
-
-├── p95\_latency.png
-
-└── result\_counts.png
-
-│
-
-└── README.md
+data/soc-Epinions1.txt
 
